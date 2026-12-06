@@ -1,27 +1,37 @@
-# Validador de IBAN en Java
+# Validador de IBAN español
 
-Aplicación de consola en Java desarrollada en NetBeans siguiendo programación orientada a objetos para validar números IBAN 
+Programa en Java que valida números IBAN españoles según el estándar
+ISO 13616: formato (`ES` + 22 dígitos), longitud (24 caracteres) y
+dígitos de control (módulo 97).
 
-## Estructura del proyecto
+## Estructura
 
-El código fuente se encuentra en `src/javaapplication50/`:
+| Clase | Responsabilidad |
+|-------|-----------------|
+| `IBANValidator` | Lógica de validación (sin entrada/salida) |
+| `IBANScanner`   | Interacción con el usuario y bucle de repetición |
+| `Main`          | Punto de entrada |
 
-- Main.java: Punto de entrada de la aplicación; instancia el validador y la interfaz de consola.
-- IBANValidator.java: Normaliza la entrada, valida longitud y formato y verifica los dígitos de control con el algoritmo módulo 97.
-- IBANScanner.java: Gestiona la interacción por consola, muestra si el IBAN es correcto o incorrecto y controla el bucle de repetición.
+## Compilar y ejecutar
 
-## Requisitos
-
-- Java JDK (versión 11 o superior).
-- Apache NetBeans (opcional, si se abre o ejecuta desde el IDE).
-
-## Ejecución del programa
-
-### Desde NetBeans
-1. Abre el proyecto en NetBeans.
-2. Ejecuta Main.java (Run File o Run Project).
-
-### Desde terminal (desde la carpeta raíz del proyecto)
 ```bash
-javac -d build/classes src/javaapplication50/*.java
-java -cp build/classes javaapplication50.Main
+mkdir -p out
+javac -d out src/*.java
+java -cp out Main
+```
+
+## Generar JavaDoc
+
+```bash
+javadoc -d docs -encoding UTF-8 -charset UTF-8 -private src/*.java
+```
+
+Abre `docs/index.html` en el navegador.
+
+## IBANs de prueba
+
+- Correcto: `ES91 2100 0418 4502 0005 1332`
+- Incorrecto (dígitos de control): `ES92 2100 0418 4502 0005 1332`
+- Incorrecto (longitud): `ES91 2100 0418 4502 0005 133`
+- Incorrecto (país): `DE89 3704 0044 0532 0130 00`
+
