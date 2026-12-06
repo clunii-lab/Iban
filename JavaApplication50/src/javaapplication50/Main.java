@@ -19,8 +19,6 @@ public class Main {
      * @param args argumentos de línea de comandos (no se utilizan)
      */
     public static void main(String[] args) {
-        IBANValidator validator = new IBANValidator();
-        IBANScanner interfaz = new IBANScanner(validator);
-        interfaz.iniciar();
+   
     }
 }
