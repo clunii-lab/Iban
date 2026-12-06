@@ -20,7 +20,7 @@ public class Main {
      */
     public static void main(String[] args) {
         IBANValidator validator = new IBANValidator();
-        
+        IBANScanner interfaz = new IBANScanner(validator);
         interfaz.iniciar();
     }
 }
